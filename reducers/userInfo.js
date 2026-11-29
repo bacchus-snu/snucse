@@ -7,12 +7,14 @@ const USER_INFO_INITIAL_STATE = {
 };
 
 function loadUserInfo(state, action) {
-  const {userId, userLevel, name, username, profileImageUri} = action;
+  const {userId, userLevel, name, username, bsNumber, email, profileImageUri} = action;
   return updateObject(state, {
     userId,
     userLevel,
     name,
     username,
+    bsNumber,
+    email,
     profileImageUri
   });
 }

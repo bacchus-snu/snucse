@@ -10,6 +10,8 @@ export function loadUserInfo(dispatch) {
       userLevel: data.level,
       name: data.name,
       username: data.username,
+      bsNumber: data.bsNumber,
+      email: data.email,
       profileImageUri: data.profileImageUri
     });
     return data.level;

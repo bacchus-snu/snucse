@@ -1,7 +1,7 @@
 import createReactClass from 'create-react-class';
 
 import ProfileImageSettingBox from './ProfileImageSettingBox';
-import ChangePasswordBox from './ChangePasswordBox';
+import MyInfoBox from './MyInfoBox';
 
 import '../../stylesheets/settings.styl';
 
@@ -12,7 +12,7 @@ const Settings = createReactClass({
         <h5 id="settings-title">정보 변경</h5>
         <ProfileImageSettingBox/>
         <br/>
-        <ChangePasswordBox/>
+        <MyInfoBox/>
       </div>
     );
   }
