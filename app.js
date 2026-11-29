@@ -25,8 +25,6 @@ import {
   SearchResult,
   ClassManager,
   Login,
-  SignUp,
-  PrivacyConsent,
   Settings,
   TimeManager
 } from './components';
@@ -50,8 +48,8 @@ createRoot(rootElement).render(
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login/>}/>
-          <Route path="/sign-up" element={<SignUp/>}/>
-          <Route path="/privacy-consent" element={<PrivacyConsent/>}/>
+          <Route path="/sign-up" element={<Navigate to="/login" replace/>}/>
+          <Route path="/privacy-consent" element={<Navigate to="/login" replace/>}/>
           <Route element={<MenuLayout/>}>
             <Route path="/" element={<Main/>}/>
             <Route path="/message" element={<Message/>}/>
