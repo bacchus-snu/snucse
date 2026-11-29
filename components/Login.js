@@ -1,111 +1,45 @@
-import createReactClass from 'create-react-class';
-import {connect} from 'react-redux';
-import {DataCon, Url, genRefCallback, withRouterProps} from '../utils';
-import {alertModal} from '../actions/dispatchers';
-import Modal from './Modal';
-import '../stylesheets/modalbox.styl';
+import {useSearchParams} from 'react-router-dom';
+import {Url} from '../utils';
 
 import '../stylesheets/login.styl';
 
-const Login = createReactClass({
-  render() {
-    const modal = this.props.modalEnabled ? <Modal/> : null;
-    return (
-      <div id="login-background">
-        <div id="login-box-container">
-          <div id="login-github">
-            <a
-              href="https://github.com/snucse/snucse"
-              target="_blank"
-              className="login-github-link"
-              rel="noopener noreferrer"
-              >
-              GitHub
-            </a>
+export default function Login() {
+  const [searchParams] = useSearchParams();
+  const loggedOut = searchParams.get('logged_out') === '1';
+
+  return (
+    <div id="login-background">
+      <div id="login-box-container">
+        <div id="login-github">
+          <a
+            href="https://github.com/snucse/snucse"
+            target="_blank"
+            className="login-github-link"
+            rel="noopener noreferrer"
+            >
+            GitHub
+          </a>
+        </div>
+        <h2 id="login-box-title">SNUCSE Login</h2>
+        <div id="login-box">
+          <h3 id="login-box-header">Welcome! :D</h3>
+          <div id="login-button-container">
+            <a id="login-button" href={Url.getUrl('/auth/oidc/start')}>SNUCSE ID로 로그인</a>
           </div>
-          <h2 id="login-box-title">SNUCSE Login</h2>
-          <div id="login-box">
-            <h3 id="login-box-header">Welcome! :D</h3>
-            <LoginForm/>
-            <p>
-              id.snucse.org에서 학부생 그룹에 추가된 후, 아래의 가입
-              신청하기에서 id.snucse와 동일한 아이디로 가입 신청하시기 바랍니다.
-              &quot;가입에 실패하였습니다	&quot;라는 오류가 뜰 수 있으나 무시하고 로그인
-              진행해주시기 바랍니다.
+          {loggedOut ? (
+            <p id="login-box-logged-out">
+              <a href="https://id.snucse.org/o/session/end" target="_blank" rel="noopener noreferrer">SNUCSE ID에서도 로그아웃</a>
             </p>
-            <section id="login-box-footer">
-              <a className="login-box-footer-link" href="https://www.snucse.org/sign-up" target="_blank" rel="noopener noreferrer">가입 신청하기</a>
-              <a className="login-box-footer-link" href="https://id.snucse.org/password" target="_blank" rel="noopener noreferrer">비밀번호 찾기</a>
-              <a className="login-box-footer-link" href="https://www.snu.ac.kr/personal_information" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>
-            </section>
-          </div>
+          ) : null}
+          <p id="login-box-notice">
+            SNUCSE ID와의 연동 과정에서 예전 스누씨 프로필이나 로그인에 문제가 있으면 contact@bacchus.snucse.org 로 연락해 주세요.
+          </p>
+          <section id="login-box-footer">
+            <a className="login-box-footer-link" href="https://id.snucse.org/password" target="_blank" rel="noopener noreferrer">SNUCSE ID 비밀번호 찾기</a>
+            <a className="login-box-footer-link" href="https://www.snu.ac.kr/personal_information" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>
+          </section>
         </div>
-        {modal}
       </div>
-    );
-  }
-});
-
-const LoginFormBase = createReactClass({
-  handleLogin(event) {
-    event.preventDefault();
-    const username = this.id.value.trim();
-    const password = this.password.value;
-    this.props.login(username, password);
-  },
-  render() {
-    return (
-      <form id="login-form" onSubmit={this.handleLogin}>
-        <div id="login-input-container">
-          <div className="login-form-group">
-            <label className="login-form-label" htmlFor="login-username-input">아이디</label>
-            <div className="login-form-input-container">
-              <input id="login-username-input" className="login-form-input" type="text" autoFocus ref={genRefCallback(this, 'id')}/>
-            </div>
-          </div>
-          <div className="login-form-group">
-            <label className="login-form-label" htmlFor="login-password-input">비밀번호</label>
-            <div className="login-form-input-container">
-              <input id="login-password-input" className="login-form-input" type="password" ref={genRefCallback(this, 'password')}/>
-            </div>
-          </div>
-        </div>
-        <div id="login-button-container">
-          <button id="login-button">로그인</button>
-        </div>
-      </form>
-    );
-  }
-});
-
-const mapDispatchToProps = function (dispatch, ownProps) {
-  return {
-    login: (username, password) => {
-      DataCon.postDataToServer(Url.getUrl('/users/sign_in'), 'POST', {
-        username, password
-      }).then(data => {
-        localStorage.setItem('snucsesession', data.accessToken);
-        const next = sessionStorage.getItem('entrypath') || '/';
-        sessionStorage.removeItem('entrypath');
-        ownProps.navigate(next);
-      }).catch(err => {
-        if (err.status === 403) {
-          alertModal(dispatch, '알림', '아이디 혹은 비밀번호를 확인해 주세요.');
-          this.password.value = '';
-        } else if (err.status === 419) {
-          alertModal(dispatch, '알림', '회원가입 대기중입니다.');
-        }
-      });
-    }
-  };
-};
-
-const LoginForm = withRouterProps(connect(null, mapDispatchToProps)(LoginFormBase));
-
-const mapStateToProps = function (state) {
-  return {
-    modalEnabled: state.modal.enabled
-  };
-};
-
-export default connect(mapStateToProps)(Login);
+    </div>
+  );
+}

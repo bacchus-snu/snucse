@@ -2,12 +2,18 @@ import createReactClass from 'create-react-class';
 import {Link} from 'react-router-dom';
 import {connect} from 'react-redux';
 
-import {UserLevel} from '../../utils';
+import {DataCon, Url, UserLevel} from '../../utils';
+
+const LOGOUT_TIMEOUT_MS = 5000;
 
 const TopMenu = createReactClass({
-  handleLogout() {
-    localStorage.removeItem('snucsesession');
-    location.href = '/login';
+  handleLogout(event) {
+    event.preventDefault();
+    const forget = () => {
+      localStorage.removeItem('snucsesession');
+      location.href = '/login?logged_out=1';
+    };
+    DataCon.postDataToServer(Url.getUrl('/auth/session'), 'DELETE', null, {redirectOn401: false, timeoutMs: LOGOUT_TIMEOUT_MS}).then(forget).catch(forget);
   },
 
   render() {

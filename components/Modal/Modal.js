@@ -4,7 +4,7 @@ import classnames from 'classnames';
 
 import {cancelModal} from '../../actions/dispatchers';
 
-// import style
+import '../../stylesheets/modalbox.styl';
 
 const Modal = createReactClass({
   handleClickWrapper() {
