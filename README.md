@@ -11,7 +11,7 @@ project.
 ![Screenshot](https://snucse.github.io/img/screenshot.png)
 
 ### Prerequisites
-* Node.js v6.0 or greater
+* Node.js v22.22 or greater (the container image is built with Node 24)
 * [Yarn]
 
 To install [Yarn] package manager, please refer to the [official installation

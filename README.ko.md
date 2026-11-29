@@ -11,7 +11,7 @@
 ![화면 사진](https://snucse.github.io/img/screenshot.png)
 
 ### 필요한 프로그램들
-* Node.js v6.0 이후 버전
+* Node.js v22.22 이후 버전 (컨테이너 이미지는 Node 24로 빌드합니다)
 * [Yarn]
 
 [Yarn] 패키지 관리자를 설치하려면, [yarnpkg.com][Yarn]의 [공식 설치 문서]를
