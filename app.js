@@ -25,6 +25,7 @@ import {
   SearchResult,
   ClassManager,
   Login,
+  LoginCallback,
   Settings,
   TimeManager
 } from './components';
@@ -48,6 +49,7 @@ createRoot(rootElement).render(
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login/>}/>
+          <Route path="/login/callback" element={<LoginCallback/>}/>
           <Route path="/sign-up" element={<Navigate to="/login" replace/>}/>
           <Route path="/privacy-consent" element={<Navigate to="/login" replace/>}/>
           <Route element={<MenuLayout/>}>

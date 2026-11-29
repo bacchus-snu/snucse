@@ -13,6 +13,7 @@ import ArticleEdit from './ArticleEdit';
 import SearchResult from './SearchResultContainer';
 import ClassManager from './ClassManager';
 import Login from './Login';
+import LoginCallback from './LoginCallback';
 import Settings from './Settings';
 import TimeManager from './TimeManager';
 
@@ -32,6 +33,7 @@ export {
   SearchResult,
   ClassManager,
   Login,
+  LoginCallback,
   Settings,
   TimeManager
 };
