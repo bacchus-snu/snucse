@@ -1,8 +1,17 @@
 import 'whatwg-fetch';
 
-function fetchHelper(url, options) {
+function fetchHelper(url, options, {redirectOn401 = true, timeoutMs} = {}) {
   const token = localStorage.getItem('snucsesession');
   options.headers.Authorization = `Token token=${token}`;
+
+  let timer;
+  if (timeoutMs !== undefined) {
+    const controller = new AbortController();
+    options.signal = controller.signal;
+    timer = setTimeout(() => {
+      controller.abort();
+    }, timeoutMs);
+  }
 
   return fetch(url, options).then(res => {
     if (!res.ok) {
@@ -13,11 +22,13 @@ function fetchHelper(url, options) {
     }
     return res.json();
   }).catch(err => {
-    if (err.status === 401) {
+    if (redirectOn401 && err.status === 401) {
       sessionStorage.setItem('entrypath', location.pathname);
       location.replace('/login');
     }
     throw err;
+  }).finally(() => {
+    clearTimeout(timer);
   });
 }
 
@@ -26,7 +37,7 @@ const DataCon = {
     return DataCon.postDataToServer(url, 'GET');
   },
 
-  postDataToServer(url, method, data) {
+  postDataToServer(url, method, data, {redirectOn401 = true, timeoutMs} = {}) {
     const headers = {};
     if (data != null) {
       headers['Content-Type'] = 'application/json';
@@ -39,7 +50,7 @@ const DataCon = {
       options.body = JSON.stringify(data);
     }
 
-    return fetchHelper(url, options);
+    return fetchHelper(url, options, {redirectOn401, timeoutMs});
   },
 
   postFormDataToServer(url, method, data) {
