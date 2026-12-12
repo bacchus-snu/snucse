@@ -10,7 +10,7 @@ const GENERIC_FAILURE = {message: '로그인 중 문제가 생겼습니다. 다�
 const EXPIRED_FAILURE = {message: '로그인 시간이 지났습니다. 다시 로그인해 주세요.', permanent: false};
 const REFUSALS = new Map([
   ['taken', {message: '이 아이디와 같은 이름의 스누씨 프로필이 이미 있습니다.', permanent: true}],
-  ['not_major', {message: '스누씨 가입에는 SNUCSE ID의 스누씨 사용자 그룹 자격이 필요합니다.', permanent: true}],
+  ['not_major', {message: '스누씨 가입 대상은 컴퓨터공학부 주전공/복수전공생입니다.', permanent: true}],
   ['barred', {message: '이 계정은 사용할 수 없습니다.', permanent: true}]
 ]);
 
